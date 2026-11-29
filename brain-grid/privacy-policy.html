@@ -29,23 +29,23 @@
 
       <div class="doc-meta">
         <span><strong>Effective Date:</strong> October 11, 2026</span>
-        <span><strong>Last Updated:</strong> November 29, 2026</span>
-        <span><strong>Version:</strong> 1.1</span>
+        <span><strong>Last Updated:</strong> November 30, 2026</span>
+        <span><strong>Version:</strong> 1.2</span>
         <span><strong>Application:</strong> Block Puzzle: Brain Grid (com.yashtrivedi.braingrid)</span>
         <span><strong>Studio Credit:</strong> TheBU</span>
       </div>
 
       <h2>1. Introduction &amp; Identity</h2>
       <p>This Privacy Policy explains how <strong>Block Puzzle: Brain Grid</strong> ("the Game", package identifier <code>com.yashtrivedi.braingrid</code>) for Android handles player data. The Game is developed and published under the studio credit <strong>TheBU</strong> ("we", "us", or "our"). Developer name on Google Play: yash14.</p>
-      <p>Our guiding principle is offline-first single-player enjoyment. We minimize data collection, operate without player accounts, store game progress directly on your device, and ensure that optional telemetry is strictly governed by your explicit consent.</p>
+      <p>Our guiding principle is offline-first single-player enjoyment. We limit the data the Game itself collects, operate without player accounts, store game progress directly on your device, and ensure that optional telemetry is strictly governed by your explicit consent. Ads in the Game are provided by Google AdMob, which automatically collects and shares certain data as described in Section 6.</p>
 
       <h2>2. Information We Do NOT Collect</h2>
-      <p>The Game does not collect, request, or maintain the following categories of data:</p>
+      <p>The Game itself does not collect, request, or maintain the following categories of data. This list does not cover the data that Google AdMob automatically collects, which is described in Section 6:</p>
       <ul>
         <li><strong>No Player Accounts:</strong> No account creation, login, email registration, passwords, or social network sign-in.</li>
         <li><strong>No Personal Identification Details:</strong> We do not ask for your real name, mailing address, personal telephone number, or government identifiers.</li>
         <li><strong>No Financial or Payment Information:</strong> The Game contains no in-app purchases (IAP). We do not collect or store credit card, banking, or billing details.</li>
-        <li><strong>No Precise Location Data:</strong> The Game does not request or use Android location permissions (GPS / coarse location are disabled in the export manifest).</li>
+        <li><strong>No Precise Location Data:</strong> The Game does not request or use Android location permissions (GPS and approximate location access are turned off in the app). Google AdMob may use your IP address to estimate general location, as described in Section 6.</li>
         <li><strong>No Hardware Sensor or Media Access:</strong> The Game does not access your camera, microphone, photo gallery, media files, or contact list.</li>
       </ul>
 
@@ -53,31 +53,33 @@
       <p>Block Puzzle: Brain Grid saves your gameplay progress locally within your Android device's private application storage:</p>
       <ul>
         <li><strong>User Preferences:</strong> Audio toggles (sound effects on/off) and haptic vibration feedback (enabled/disabled).</li>
-        <li><strong>Puzzle Progress:</strong> Classic mode high scores and session records, unlocked Adventure chapters and levels (60 levels across 6 worlds), star ratings (1–3 stars per level), and in-game achievement unlocks.</li>
+        <li><strong>Puzzle Progress:</strong> Classic mode high scores and session records, unlocked Adventure chapters and levels (60 levels across 6 chapters), star ratings (1–3 stars per level), and in-game achievement unlocks.</li>
         <li><strong>Consent Preferences:</strong> Your selected telemetry choice (stored locally as Undecided, Allowed, or Denied).</li>
       </ul>
       <p>This information is stored in local files (such as <code>user://player_data.json</code> and <code>user://privacy_consent.json</code>). <strong>We do not maintain a cloud save backend or remote player database.</strong> If you clear the Game's data in your Android device settings or uninstall the Game, your locally stored progress is permanently deleted.</p>
 
       <h2>4. Optional Telemetry &amp; Analytics (Consent-Gated)</h2>
-      <p>The Game architecture integrates diagnostic telemetry adapters (including Google Firebase Analytics and a lightweight PostHog capture provider) to understand game stability and puzzle balance.</p>
+      <p>The Game includes diagnostic telemetry services (including Google Firebase Analytics and PostHog) to understand game stability and puzzle balance.</p>
       <div class="callout callout-info">
         <strong>Strict Consent Gate:</strong> Analytics collection is <strong>disabled by default</strong>. It only records or transmits events if you explicitly select <strong>"Allow Analytics"</strong> in the in-game Settings screen. If you select "Deny Analytics" or have not made a choice, outbound telemetry is blocked.
       </div>
-      <p>When telemetry is explicitly authorized by you, the Game reports strictly allowlisted technical events:</p>
+      <p>When telemetry is explicitly authorized by you, the Game reports a limited list of technical events:</p>
       <ul>
         <li><code>app_open</code>: Game session launch.</li>
         <li><code>classic_game_started</code>, <code>classic_game_completed</code>, <code>classic_game_over</code>: Classic puzzle start, end, score, and high score.</li>
         <li><code>adventure_level_started</code>, <code>adventure_level_completed</code>, <code>adventure_level_failed</code>: Adventure level number, chapter, score, and stars earned.</li>
         <li><code>rewarded_continue_requested</code>, <code>rewarded_continue_completed</code>, <code>rewarded_continue_failed</code>: Rewarded continue video lifecycle.</li>
-        <li><code>interstitial_*</code>, <code>banner_*</code>: Display lifecycle for menu banners and transition interstitials.</li>
+        <li><code>interstitial_*</code>, <code>banner_*</code>: Display lifecycle for banners and transition interstitials.</li>
       </ul>
-      <p><strong>Associated Technical Fields:</strong> Events include only non-personal parameters: an ephemeral random session UUID (refreshed each session), platform (<code>Android</code>), app version (<code>0.1.0</code>), and build environment. IP geolocation and user profiling are explicitly disabled in our collection pipeline (<code>$geoip_disable=true</code>, <code>$process_person_profile=false</code>).</p>
+      <p>If you allow analytics, Firebase may also record its own automatic events, such as <code>first_open</code> and <code>session_start</code>.</p>
+      <p><strong>Associated Technical Fields:</strong> The Game's own events include only non-personal parameters: an ephemeral random session UUID (refreshed each session), platform (<code>Android</code>), app version (<code>0.1.0</code>), and build environment. If you allow analytics, Firebase may also use its own app-instance ID.</p>
+      <p><strong>Provider Settings:</strong> For PostHog only, IP geolocation and user profiling are explicitly disabled (<code>$geoip_disable=true</code>, <code>$process_person_profile=false</code>). For Firebase, collection is off by default, and advertising ID collection and ad personalization are off by default.</p>
 
       <h2>5. Crash &amp; Error Monitoring</h2>
       <p>The Game includes an integration for Sentry crash and error monitoring, designed to diagnose native engine failures and script exceptions:</p>
       <ul>
-        <li><strong>Configuration State:</strong> Crash monitoring is currently disabled (<code>enabled=false</code>) and requires active owner DSN configuration as well as explicit player consent (<code>Allow Analytics</code>).</li>
-        <li><strong>Data Minimization:</strong> When active, user identification is cleared (<code>remove_user()</code>), automatic device IDs are removed and replaced with general hardware categories (model, manufacturer, architecture), and sensitive attachments (screenshots, logs, breadcrumbs, visual scene trees) are turned off.</li>
+        <li><strong>Current Status:</strong> Crash monitoring is currently disabled. Using it would require the developer to set up the connection to Sentry, as well as your explicit consent (<code>Allow Analytics</code>).</li>
+        <li><strong>Data Minimization:</strong> When active, user identification is cleared, automatic device IDs are removed and replaced with general hardware categories (model, manufacturer, architecture), and sensitive attachments (screenshots, logs, breadcrumbs, screen structure data) are turned off.</li>
         <li><strong>Filtered Diagnostics:</strong> Only standardized failure codes (e.g. <code>save_failed</code>, <code>configuration_failed</code>, <code>runtime_error</code>) and engine script stack locations are captured to fix crashes.</li>
       </ul>
 
@@ -88,11 +90,12 @@
         <li><strong>Interstitial Ads:</strong> Full-screen advertisements displayed at natural transition pauses (such as completing an Adventure level or concluding a game).</li>
         <li><strong>Rewarded Continue Ads:</strong> Entirely voluntary and opt-in. When a game ends, you may choose to watch a rewarded video ad to continue the puzzle. Players are never required to watch ads to conclude a game.</li>
       </ul>
-      <p><strong>Consent Management (Google UMP):</strong> In jurisdictions where required by law (such as the EEA, UK, and Switzerland), ad consent is gathered via Google's User Messaging Platform (UMP). Players can review or modify their advertising choices at any time via the <strong>"Advertising Privacy Options"</strong> button in the in-game Settings screen.</p>
+      <p><strong>Consent Management (Google UMP):</strong> In jurisdictions where required by law (such as the EEA, UK, and Switzerland), ad consent is gathered via Google's User Messaging Platform (UMP). Players can review or modify their advertising choices, where available in your region, via the <strong>"Advertising Privacy Options"</strong> button in the in-game Settings screen.</p>
+      <p><strong>Data Collected by Google AdMob:</strong> Google AdMob automatically collects and shares IP address (which may be used to estimate general location), app interactions, diagnostic information, and device/account identifiers, for advertising, analytics, and fraud prevention. For details, see <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google's AdMob data disclosure</a>.</p>
       <p><strong>Device Identifiers:</strong> Google Mobile Ads SDK and Google Play Services may process your device's Android Advertising ID (AAID) and technical hardware signals in accordance with Google's policies and your Android system privacy settings. The Game's own code does not directly read, log, or transmit your Advertising ID.</p>
 
       <h2>7. Third-Party Service Providers</h2>
-      <p>The following third-party services may process technical data when enabled and authorized:</p>
+      <p>Google AdMob and Google Play Services process technical data as described in Section 6. The other services below process data only when enabled and authorized by you:</p>
 
       <div class="table-wrapper">
         <table>
@@ -143,7 +146,7 @@
       <ul>
         <li><strong>Local Data:</strong> Game scores, settings, and progress remain on your device until you clear them. You can delete all local data by going to <strong>Android Settings &rarr; Apps &rarr; Block Puzzle: Brain Grid &rarr; Storage &amp; Cache &rarr; Clear Storage</strong>, or by uninstalling the application.</li>
         <li><strong>Server Data:</strong> Because we do not operate a remote player server, database, or account system, we retain no copies of your personal game saves on our servers.</li>
-        <li><strong>Third-Party Retention:</strong> Data processed by Google AdMob, Firebase, or Sentry is retained according to their standard provider retention policies (e.g. Firebase standard event retention is 2 or 14 months).</li>
+        <li><strong>Third-Party Retention:</strong> Data processed by Google AdMob, Firebase, PostHog, or Sentry is retained according to their standard provider retention policies (e.g. Firebase standard event retention is 2 or 14 months).</li>
       </ul>
 
       <h2>9. Your Privacy Rights &amp; Choices</h2>
@@ -162,14 +165,14 @@
       <h3>C. Regional Disclosures (GDPR &amp; CCPA)</h3>
       <ul>
         <li><strong>GDPR / UK GDPR:</strong> Where applicable, our legal basis for optional telemetry and personalized advertising is your explicit <strong>consent</strong> (Art. 6(1)(a) GDPR). You have the right to withdraw consent at any time without penalty. You may also contact our support inbox regarding data subject inquiries.</li>
-        <li><strong>California (CCPA / CPRA):</strong> We do not sell personal information or share personal data with data brokers. We do not collect sensitive personal information.</li>
+        <li><strong>California (CCPA / CPRA):</strong> We do not sell your personal information for money. Google AdMob may use device identifiers for advertising, which some laws, such as California's, may treat as 'sharing'. You can delete or reset your advertising ID in Android settings. We do not collect sensitive personal information.</li>
       </ul>
 
       <h2>10. Children's Privacy</h2>
       <p>Block Puzzle: Brain Grid is designed for a general audience and is not specifically directed at children under the age of 13 (or under 16 in the European Economic Area). We do not knowingly collect personal information from children. If you believe that a child has provided personal information to third-party services through the Game without parental consent, please contact our support team so that we can assist in investigating and resolving the issue.</p>
 
       <h2>11. Security Limitations</h2>
-      <p>While we enforce data minimization and consent controls in code, please note that local device storage on rooted or modified devices is subject to the security limitations of the underlying Android operating system. We advise players to keep their devices updated with the latest operating system security patches.</p>
+      <p>While we enforce data minimization and consent controls in the Game, please note that local device storage on rooted or modified devices is subject to the security limitations of the underlying Android operating system. We advise players to keep their devices updated with the latest operating system security patches.</p>
 
       <h2>12. Policy Changes</h2>
       <p>We may update this Privacy Policy as our game evolves or legal obligations require. Changes will be posted to this page with an updated "Last Updated" date. Significant changes will also be highlighted in release notes accompanying app updates.</p>
